@@ -1,0 +1,240 @@
+---
+// Design 7: Nature / Earthy
+const title = "onlytrai.nz";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f0eb;
+      color: #3d352e;
+    }
+    ::selection { background: #c0392b; color: #fff; }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: #5d4e3d;
+    }
+    .logo span { color: #c0392b; }
+    .nav-links a {
+      color: #8a7a6a;
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-left: 1.5rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #c0392b; }
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: #2c2416;
+    }
+    .hero-text h1 .accent {
+      color: #c0392b;
+      font-style: italic;
+    }
+    .hero-text p {
+      font-size: 1rem;
+      color: #7a6b5c;
+      line-height: 1.7;
+      margin-top: 1.25rem;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .terrain-box {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #5d7a5d, #8b7a5d);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .terrain-box .track {
+      position: absolute;
+      bottom: 30%;
+      left: 0; right: 0;
+      height: 4px;
+      background: #5d4e3d;
+      box-shadow: 0 10px 0 #5d4e3d, 0 -2px 0 #8b7a5d;
+    }
+    .terrain-box .train-icon {
+      position: absolute;
+      bottom: calc(30% - 12px);
+      left: 20%;
+      font-size: 1.5rem;
+      animation: chug 4s linear infinite;
+    }
+    @keyframes chug {
+      0% { left: 10%; }
+      100% { left: 80%; }
+    }
+    .btn-group { margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.65rem 1.75rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-primary {
+      background: #5d4e3d;
+      color: #f5f0eb;
+    }
+    .btn-primary:hover { background: #3d352e; }
+    .btn-outline {
+      background: transparent;
+      color: #5d4e3d;
+      border: 1px solid #d4c9bd;
+    }
+    .btn-outline:hover { border-color: #5d4e3d; }
+    .features {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .features-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: #5d4e3d;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature {
+      background: #ede6de;
+      padding: 1.5rem;
+      border-radius: 2px;
+    }
+    .feature .icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .feature h3 { font-size: 0.95rem; margin-bottom: 0.4rem; color: #3d352e; }
+    .feature p { font-size: 0.8rem; color: #7a6b5c; line-height: 1.5; }
+    .quote {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      text-align: center;
+    }
+    .quote blockquote {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #8a7a6a;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .quote cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      font-style: normal;
+      color: #b0a090;
+    }
+    footer {
+      border-top: 1px solid #ddd6cc;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #b0a090;
+    }
+    footer a { color: #8a7a6a; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">onlytrai<span>.nz</span></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="https://github.com/jo-m/trainbot">GitHub</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Watch the<br /><span class="accent">rails</span> go by.</h1>
+      <p>trainbot is an open-source project that sits by the railway tracks, watches every passing train, stitches their images, and shares them with the world. Low-tech, high reward.</p>
+      <div class="btn-group">
+        <a href="https://github.com/jo-m/trainbot" class="btn btn-primary">Get involved</a>
+        <a href="https://github.com/jo-m/trainbot#deployment" class="btn btn-outline">Deploy</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="terrain-box">
+        <div class="track"></div>
+        <div class="train-icon">🚆</div>
+      </div>
+    </div>
+  </section>
+  <div class="features" id="features">
+    <div class="features-title">— what it does</div>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="icon">🌲</div>
+        <h3>Outdoor ready</h3>
+        <p>Weatherproof camera setup, day/night detection, rain or shine.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🖼️</div>
+        <h3>Panoramic stitches</h3>
+        <p>Every train becomes a single image — see the whole consist.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📡</div>
+        <h3>Offline-first</h3>
+        <p>SQLite + static frontend, no backend server needed.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🎨</div>
+        <h3>Graffiti spotting</h3>
+        <p><em>(coming)</em> Automatic detection of tagged rolling stock.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🐧</div>
+        <h3>Runs on Pi</h3>
+        <p>Raspberry Pi 4 is all you need. 2GB RAM is plenty.</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote">
+    <blockquote>“The trains pass, the camera clicks, and another piece of railway history is saved.”</blockquote>
+    <cite>— every train enthusiast who deploys trainbot</cite>
+  </div>
+  <footer>
+    <p><a href="https://github.com/jo-m/trainbot">trainbot</a> — community maintained, originally by <a href="https://github.com/jo-m">jo-m</a></p>
+  </footer>
+</body>
+</html>

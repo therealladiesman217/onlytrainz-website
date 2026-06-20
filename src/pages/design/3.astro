@@ -1,0 +1,209 @@
+---
+// Design 3: Playful Colorful
+const title = "onlytrai.nz";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #fce4ec, #e8f5e9, #fff3e0);
+      background-attachment: fixed;
+      color: #2d2d2d;
+      min-height: 100vh;
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #e91e63, #ff9800);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo span { -webkit-text-fill-color: #bbb; }
+    .nav-links a {
+      color: #666;
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 1.5rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #e91e63; }
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+    }
+    .hero-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .hero h1 .c1 { color: #e91e63; }
+    .hero h1 .c2 { color: #ff9800; }
+    .hero h1 .c3 { color: #4caf50; }
+    .hero h1 .c4 { color: #2196f3; }
+    .hero p {
+      font-size: 1.15rem;
+      color: #555;
+      margin-top: 1rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .btn-primary {
+      background: linear-gradient(135deg, #e91e63, #ff9800);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: #333;
+      border: 2px solid #eee;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 1.75rem;
+      border: 1px solid rgba(255,255,255,0.8);
+      transition: transform .15s;
+    }
+    .card:hover { transform: scale(1.02); }
+    .card .emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.85rem; color: #666; line-height: 1.5; }
+    .deploy-note {
+      text-align: center;
+      padding: 2rem;
+      font-size: 1rem;
+      color: #888;
+    }
+    .deploy-note code {
+      background: #fff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: 1px solid #eee;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: #999;
+    }
+    footer a { color: #e91e63; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">🚂 onlytrai.nz</div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="https://github.com/jo-m/trainbot">GitHub</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-icon">🚂</div>
+    <h1>
+      <span class="c1">every</span>
+      <span class="c2">train</span>
+      <span class="c3">that</span>
+      <span class="c4">passes</span>
+    </h1>
+    <p>captured, stitched, and saved — automatically. trainbot watches the tracks so you don't have to.</p>
+    <div class="btn-group">
+      <a href="https://github.com/jo-m/trainbot" class="btn btn-primary">⭐ Star on GitHub</a>
+      <a href="https://github.com/jo-m/trainbot#deployment" class="btn btn-secondary">Deploy your own</a>
+    </div>
+  </section>
+  <div id="how" class="cards">
+    <div class="card">
+      <div class="emoji">📹</div>
+      <h3>Point &amp; crop</h3>
+      <p>Set up a camera, define the track region, and let trainbot watch.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🧠</div>
+      <h3>Detect</h3>
+      <p>Lightweight CV detects motion, finds train edges, tracks speed.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🖼️</div>
+      <h3>Stitch</h3>
+      <p>Every frame is aligned and blended into one seamless panorama.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3>Browse</h3>
+      <p>View all trains in a Vue.js SPA — filter, replay, share.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h3>Graffiti filter</h3>
+      <p><em>(soon)</em> Auto-detect tagged trains and collect rail art.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>Metrics</h3>
+      <p>Prometheus + Grafana, because data is beautiful.</p>
+    </div>
+  </div>
+  <div class="deploy-note">
+    <p>🚀 One command to deploy: <code>go install jo-m.ch/go/trainbot/cmd/trainbot@latest</code></p>
+  </div>
+  <footer>
+    <p><a href="https://github.com/jo-m/trainbot">trainbot</a> — community maintained, originally by <a href="https://github.com/jo-m">jo-m</a></p>
+  </footer>
+</body>
+</html>

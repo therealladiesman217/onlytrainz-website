@@ -1,0 +1,214 @@
+---
+// Design 4: Retro Vintage Poster
+const title = "onlytrai.nz";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4ecd8;
+      color: #2c2416;
+      min-height: 100vh;
+    }
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 60%, rgba(44,36,22,0.08) 100%);
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+    .border-frame {
+      border: 8px double #2c2416;
+      margin: 1.5rem;
+      padding: 1.5rem;
+      min-height: calc(100vh - 3rem);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .border-frame::before {
+      content: '✦';
+      position: absolute;
+      top: -0.7rem; left: 50%;
+      transform: translateX(-50%);
+      background: #f4ecd8;
+      padding: 0 1rem;
+      font-size: 1.2rem;
+      color: #8b7355;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #d4c5a9;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: #2c2416;
+      letter-spacing: 0.02em;
+    }
+    .logo span { color: #8b7355; font-weight: 400; font-style: italic; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      color: #6b5d4a;
+      text-decoration: none;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #2c2416; }
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1rem;
+      position: relative;
+    }
+    .hero .ornament {
+      font-size: 2rem;
+      color: #8b7355;
+      margin-bottom: 1rem;
+      letter-spacing: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      color: #2c2416;
+      line-height: 1;
+    }
+    .hero h1 .accent {
+      font-style: italic;
+      color: #8b7355;
+    }
+    .hero .sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: #6b5d4a;
+      margin-top: 0.75rem;
+    }
+    .hero .divider {
+      width: 120px;
+      height: 2px;
+      background: #8b7355;
+      margin: 1.5rem auto;
+    }
+    .hero .desc {
+      font-size: 0.95rem;
+      color: #6b5d4a;
+      max-width: 460px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2.5rem;
+      border: 2px solid #2c2416;
+      color: #2c2416;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-top: 2rem;
+      transition: all .2s;
+    }
+    .btn:hover { background: #2c2416; color: #f4ecd8; }
+    .inset {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #d4c5a9;
+    }
+    .inset-item { text-align: center; }
+    .inset-item .num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #8b7355;
+    }
+    .inset-item p {
+      font-size: 0.75rem;
+      color: #6b5d4a;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+    footer {
+      text-align: center;
+      padding-top: 1rem;
+      border-top: 1px solid #d4c5a9;
+      font-size: 0.7rem;
+      color: #8b7355;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    footer a { color: #6b5d4a; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="vignette"></div>
+  <div class="page">
+    <div class="border-frame">
+      <header>
+        <div class="logo">onlytrai<span>.nz</span></div>
+        <div class="nav-links">
+          <a href="#">About</a>
+          <a href="https://github.com/jo-m/trainbot">Repository</a>
+        </div>
+      </header>
+      <section class="hero">
+        <div class="ornament">✦ ✦ ✦</div>
+        <h1><span class="accent">only</span>trai.nz</h1>
+        <div class="sub">watching the rails, one train at a time</div>
+        <div class="divider"></div>
+        <p class="desc">An open-source railway camera project. Deploy on a Raspberry Pi, point it at the tracks, and let the machine watch the trains go by.</p>
+        <a href="https://github.com/jo-m/trainbot" class="btn">View the project</a>
+      </section>
+      <div class="inset">
+        <div class="inset-item">
+          <div class="num">CPU</div>
+          <p>No GPU required</p>
+        </div>
+        <div class="inset-item">
+          <div class="num">Vue.js</div>
+          <p>Static frontend</p>
+        </div>
+        <div class="inset-item">
+          <div class="num">Go</div>
+          <p>Single binary</p>
+        </div>
+        <div class="inset-item">
+          <div class="num">SQLite</div>
+          <p>Portable data</p>
+        </div>
+      </div>
+      <footer>
+        <p>a <a href="https://github.com/jo-m/trainbot">trainbot</a> project &mdash; community driven</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

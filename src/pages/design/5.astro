@@ -1,0 +1,196 @@
+---
+// Design 5: Brutalist
+const title = "onlytrai.nz";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #fff;
+      color: #000;
+      font-family: 'Times New Roman', Times, serif;
+      min-height: 100vh;
+    }
+    ::selection { background: #000; color: #fff; }
+    nav {
+      border-bottom: 3px solid #000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: #000;
+      text-decoration: none;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover { border-bottom-color: #000; }
+    .hero {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: clamp(4rem, 12vw, 8rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      word-break: break-word;
+    }
+    .hero h1 .strike {
+      text-decoration: line-through;
+      color: #ccc;
+    }
+    .hero .bull {
+      font-size: clamp(1rem, 3vw, 2rem);
+      margin: 1rem 0 1.5rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+    .hero .blurb {
+      font-size: 1.1rem;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.85rem;
+      border: 3px solid #000;
+      transition: .1s;
+    }
+    .btn:hover { background: #fff; color: #000; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 3px solid #000;
+      border-bottom: 3px solid #000;
+      margin: 3rem 0;
+    }
+    .grid-item {
+      padding: 1.5rem 2rem;
+      border-right: 1px solid #000;
+      border-bottom: 1px solid #ddd;
+    }
+    .grid-item:nth-child(even) { border-right: none; }
+    .grid-item:nth-last-child(-n+2) { border-bottom: none; }
+    .grid-item h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .grid-item p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .section-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #ddd;
+    }
+    .feature-list {
+      padding: 0 2rem 3rem;
+    }
+    .feature-list li {
+      list-style: none;
+      padding: 1rem 0;
+      border-bottom: 1px solid #eee;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .feature-list li::after {
+      content: '→';
+      color: #ccc;
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-list li strong { font-weight: 700; }
+    footer {
+      border-top: 3px solid #000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    footer a { color: #000; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">ONLYTRAI.NZ</div>
+    <div class="nav-links">
+      <a href="#">Features</a>
+      <a href="https://github.com/jo-m/trainbot">Source</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <h1>
+      <span class="strike">onlyfans</span><br />
+      onlytrai.nz
+    </h1>
+    <div class="bull">train detection. image stitching. open source.</div>
+    <p class="blurb">A bare-bones computer vision pipeline that watches railway tracks, detects trains, and stitches them into panoramic images. Written in Go. Runs on a Raspberry Pi. No bloat.</p>
+    <a href="https://github.com/jo-m/trainbot" class="btn">View source code</a>
+  </section>
+  <div class="section-title">Tech Stack</div>
+  <div class="grid">
+    <div class="grid-item">
+      <h3>Language</h3>
+      <p>Go — single binary, no runtime deps</p>
+    </div>
+    <div class="grid-item">
+      <h3>Frontend</h3>
+      <p>Vue.js + TypeScript, static SPA</p>
+    </div>
+    <div class="grid-item">
+      <h3>Storage</h3>
+      <p>SQLite — portable, client-side queries</p>
+    </div>
+    <div class="grid-item">
+      <h3>Vision</h3>
+      <p>Pure CPU. No OpenCV. No GPU.</p>
+    </div>
+  </div>
+  <div class="section-title">Features</div>
+  <ul class="feature-list">
+    <li><strong>📷</strong> Camera input (V4L2 / libcamera)</li>
+    <li><strong>🧩</strong> Automatic image stitching</li>
+    <li><strong>📊</strong> Prometheus metrics + Grafana</li>
+    <li><strong>🎨</strong> Graffiti classifier <em style="color:#999">(planned)</em></li>
+    <li><strong>☁️</strong> FTP/S3 upload support</li>
+    <li><strong>🐳</strong> Docker + systemd deployment</li>
+  </ul>
+  <footer>
+    <span>trainbot &copy; community</span>
+    <span><a href="https://github.com/jo-m/trainbot">github.com/jo-m/trainbot</a></span>
+  </footer>
+</body>
+</html>

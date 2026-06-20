@@ -1,0 +1,231 @@
+---
+// Design 1: Dark Rail / Industrial
+const title = "onlytrai.nz";
+const subtitle = "watch. detect. stitch.";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title} — {subtitle}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0b0b;
+      color: #d4d4d4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .track-top {
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        #3a3a3a 0px, #3a3a3a 30px,
+        #5a5a5a 30px, #5a5a5a 32px,
+        #3a3a3a 32px, #3a3a3a 60px
+      );
+    }
+    header {
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid #1f1f1f;
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #f0a500;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: #777; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      color: #888;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #f0a500; }
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(240,165,0,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .hero h1 span { color: #f0a500; }
+    .hero .sub {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: #777;
+      margin-top: 0.75rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+    }
+    .hero .tagline {
+      margin-top: 1.5rem;
+      font-size: 1.05rem;
+      color: #999;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .rail-divider {
+      width: 80%;
+      max-width: 400px;
+      height: 4px;
+      margin: 2rem auto;
+      background: linear-gradient(90deg, transparent, #f0a500, transparent);
+      border-radius: 2px;
+    }
+    .btn-group { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all .2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: #f0a500;
+      color: #0b0b0b;
+      border: 2px solid #f0a500;
+    }
+    .btn-primary:hover { background: #ffbf2e; }
+    .btn-secondary {
+      background: transparent;
+      color: #d4d4d4;
+      border: 2px solid #333;
+    }
+    .btn-secondary:hover { border-color: #f0a500; color: #f0a500; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      width: 100%;
+    }
+    .feature-card {
+      background: #111;
+      border: 1px solid #1a1a1a;
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: border-color .2s;
+    }
+    .feature-card:hover { border-color: #f0a50033; }
+    .feature-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .feature-card h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      color: #eee;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      font-size: 0.875rem;
+      color: #777;
+      line-height: 1.6;
+    }
+    footer {
+      border-top: 1px solid #1a1a1a;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #555;
+    }
+    footer a { color: #777; text-decoration: none; }
+    footer a:hover { color: #f0a500; }
+  </style>
+</head>
+<body>
+  <div class="track-top"></div>
+  <header>
+    <nav>
+      <div class="logo">onlytrai<span>.nz</span></div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="https://github.com/jo-m/trainbot">GitHub</a>
+        <a href="#docs">Docs</a>
+      </div>
+    </nav>
+  </header>
+  <section class="hero">
+    <h1><span>only</span>trai.nz</h1>
+    <div class="sub">watch &bull; detect &bull; stitch</div>
+    <div class="rail-divider"></div>
+    <p class="tagline">
+      Open-source train detection &amp; imaging — point a camera at the tracks,
+      let trainbot catch every train that passes.
+    </p>
+    <div class="btn-group">
+      <a href="https://github.com/jo-m/trainbot" class="btn btn-primary">View on GitHub</a>
+      <a href="#features" class="btn btn-secondary">How it works</a>
+    </div>
+  </section>
+  <div id="features" class="features">
+    <div class="feature-card">
+      <div class="feature-icon">📷</div>
+      <h3>Computer Vision</h3>
+      <p>Naive but effective CV pipeline — no OpenCV, no GPU needed. Runs on a Raspberry Pi 4.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧩</div>
+      <h3>Image Stitching</h3>
+      <p>Stitches passing train images into a single panoramic shot, frame by frame.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Web Frontend</h3>
+      <p>Static Vue.js SPA — browse every detected train, replay its passage, filter by date.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h3>Graffiti Filter</h3>
+      <p><em>(coming soon)</em> ML-based graffiti classifier to tag &amp; collect rolling art.</p>
+    </div>
+  </div>
+  <footer>
+    <p><a href="https://github.com/jo-m/trainbot">trainbot</a> — originally by <a href="https://github.com/jo-m">jo-m</a>, now community maintained</p>
+  </footer>
+</body>
+</html>

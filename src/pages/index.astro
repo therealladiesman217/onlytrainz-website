@@ -1,0 +1,215 @@
+---
+const title = "onlytrai.nz";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fafafa;
+      color: #1a1a1a;
+    }
+    nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #111;
+      letter-spacing: -0.03em;
+    }
+    .logo span { color: #999; }
+    .nav-links a {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-left: 1.5rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #111; }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .hero { max-width: 620px; }
+    .badge {
+      display: inline-block;
+      background: #e8e8e8;
+      color: #555;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #111;
+    }
+    .hero h1 .accent { color: #2563eb; }
+    .hero p {
+      font-size: 1.05rem;
+      color: #555;
+      line-height: 1.6;
+      margin-top: 1.25rem;
+      max-width: 480px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.7rem 1.75rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-primary {
+      background: #111;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #333; }
+    .btn-outline {
+      background: transparent;
+      color: #333;
+      border: 1.5px solid #ddd;
+    }
+    .btn-outline:hover { border-color: #999; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid #eee;
+    }
+    .stat h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111;
+    }
+    .stat p {
+      font-size: 0.85rem;
+      color: #888;
+      margin-top: 0.25rem;
+    }
+    .features {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1px;
+      background: #eee;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .feature {
+      background: #fafafa;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .feature .icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .feature h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #444;
+    }
+    footer {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+      border-top: 1px solid #eee;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #999;
+    }
+    footer a { color: #666; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">onlytrai<span>.nz</span></div>
+    <div class="nav-links">
+      <a href="https://github.com/jo-m/trainbot">GitHub</a>
+    </div>
+  </nav>
+  <main>
+    <section class="hero">
+      <div class="badge">Open source</div>
+      <h1>Watch trains pass.<br />Automatically.<span class="accent">.</span></h1>
+      <p>Train detection &amp; imaging on a Raspberry Pi. No GPU, no cloud.</p>
+      <div class="hero-actions">
+        <a href="https://github.com/jo-m/trainbot" class="btn btn-primary">Get started</a>
+        <a href="https://github.com/jo-m/trainbot" class="btn btn-outline">GitHub &rarr;</a>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stat">
+        <h2>100%</h2>
+        <p>CPU-based vision</p>
+      </div>
+      <div class="stat">
+        <h2>Open</h2>
+        <p>Source &amp; data</p>
+      </div>
+      <div class="stat">
+        <h2>Pi 4</h2>
+        <p>Runs on Raspberry Pi</p>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">📷</div>
+        <h3>Track Watching</h3>
+      </div>
+      <div class="feature">
+        <div class="icon">🧩</div>
+        <h3>Image Stitching</h3>
+      </div>
+      <div class="feature">
+        <div class="icon">🌍</div>
+        <h3>Web UI</h3>
+      </div>
+      <div class="feature">
+        <div class="icon">🎨</div>
+        <h3>Graffiti Filter</h3>
+      </div>
+      <div class="feature">
+        <div class="icon">📊</div>
+        <h3>Metrics</h3>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p><a href="https://github.com/jo-m/trainbot">trainbot</a> — community maintained</p>
+  </footer>
+</body>
+</html>

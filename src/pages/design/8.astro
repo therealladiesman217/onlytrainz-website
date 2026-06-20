@@ -1,0 +1,243 @@
+---
+// Design 8: Pixel Art / 8-bit
+const title = "onlytrai.nz";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @font-face {
+      font-family: 'Pixel';
+      src: local('Courier New'), local('monospace');
+    }
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      image-rendering: pixelated;
+      min-height: 100vh;
+    }
+    nav {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid #e0e0e0;
+    }
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 2px 2px 0 #8b4513;
+      letter-spacing: 0.1em;
+    }
+    .logo span { color: #aaa; text-shadow: none; }
+    .nav-links { display: flex; gap: 1rem; }
+    .nav-links a {
+      color: #adf0ff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      border: 2px solid #333;
+      padding: 0.25rem 0.75rem;
+      transition: background .1s;
+    }
+    .nav-links a:hover { background: #333; }
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+    }
+    .hero .ascii {
+      font-size: 0.6rem;
+      line-height: 1.2;
+      color: #ffd700;
+      white-space: pre;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 4px 4px 0 #8b4513, 6px 6px 0 #1a1a2e;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 span { color: #adf0ff; }
+    .hero .sub {
+      font-size: 0.9rem;
+      color: #aaa;
+      margin-top: 0.75rem;
+      letter-spacing: 0.2em;
+    }
+    .hero p {
+      color: #999;
+      max-width: 480px;
+      margin: 1rem auto 0;
+      line-height: 1.6;
+      font-size: 0.85rem;
+    }
+    .hero .pixel-divider {
+      display: flex;
+      justify-content: center;
+      gap: 0.25rem;
+      margin: 1.5rem 0;
+      color: #555;
+      font-size: 0.8rem;
+    }
+    .btn-pixel {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #ffd700;
+      color: #1a1a2e;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      box-shadow: 4px 4px 0 #8b4513;
+      margin-top: 1.5rem;
+      transition: .05s linear;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .btn-pixel:active { transform: translate(4px, 4px); box-shadow: none; }
+    .btn-pixel:hover { background: #ffe44d; }
+    .stage {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    .stage-title {
+      background: #333;
+      color: #ffd700;
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+    .stage-content {
+      border: 2px solid #333;
+      border-top: none;
+      padding: 1rem;
+    }
+    .stage-content table { width: 100%; border-collapse: collapse; }
+    .stage-content td {
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px dashed #333;
+      font-size: 0.8rem;
+    }
+    .stage-content td:first-child {
+      color: #ffd700;
+      font-weight: 700;
+      width: 100px;
+    }
+    .stage-content td:last-child { color: #aaa; }
+    .stage-content tr:last-child td { border-bottom: none; }
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.5rem;
+    }
+    .inv-item {
+      border: 2px solid #333;
+      padding: 1rem;
+      text-align: center;
+    }
+    .inv-item .sprite { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .inv-item .name { color: #ffd700; font-weight: 700; font-size: 0.8rem; }
+    .inv-item .desc { color: #888; font-size: 0.7rem; margin-top: 0.25rem; }
+    footer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      border-top: 4px solid #e0e0e0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #555;
+    }
+    footer a { color: #adf0ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">[][] onlytrai<span>.nz</span></div>
+    <div class="nav-links">
+      <a href="#">ITEMS</a>
+      <a href="#">MAP</a>
+      <a href="https://github.com/jo-m/trainbot">GITHUB</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="ascii">
+╔══════════════════════════════════╗
+║     🚂  TRAIN DETECTOR v1.0     ║
+╚══════════════════════════════════╝
+    </div>
+    <h1>ONLYTRAI<span>.NZ</span></h1>
+    <div class="sub">◄ TRAIN DETECTION ► IMAGE STITCHING ►</div>
+    <div class="pixel-divider">
+      ♦ ♦ ♦ ♦ ♦ ♦ ♦ ♦ ♦
+    </div>
+    <p>Point camera at track. Catch every train. Stitch into panoramic image. Browse web UI. Repeat.</p>
+    <a href="https://github.com/jo-m/trainbot" class="btn-pixel">DOWNLOAD</a>
+  </section>
+  <div class="stage">
+    <div class="stage-title">INVENTORY</div>
+    <div class="stage-content">
+      <div class="inventory-grid">
+        <div class="inv-item">
+          <div class="sprite">📷</div>
+          <div class="name">Camera</div>
+          <div class="desc">V4L2 / libcamera input</div>
+        </div>
+        <div class="inv-item">
+          <div class="sprite">🧠</div>
+          <div class="name">CV Engine</div>
+          <div class="desc">CPU-based detection</div>
+        </div>
+        <div class="inv-item">
+          <div class="sprite">🖼️</div>
+          <div class="name">Stitcher</div>
+          <div class="desc">Frame alignment</div>
+        </div>
+        <div class="inv-item">
+          <div class="sprite">🌐</div>
+          <div class="name">Web UI</div>
+          <div class="desc">Vue.js SPA</div>
+        </div>
+        <div class="inv-item">
+          <div class="sprite">🎨</div>
+          <div class="name">Graffiti</div>
+          <div class="desc">Coming soon!</div>
+        </div>
+        <div class="inv-item">
+          <div class="sprite">📊</div>
+          <div class="name">Metrics</div>
+          <div class="desc">Prometheus/Grafana</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="stage-title">SPECS</div>
+    <div class="stage-content">
+      <table>
+        <tr><td>HW</td><td>Raspberry Pi 4, 2GB RAM</td></tr>
+        <tr><td>LANG</td><td>Go + Vue.js + TypeScript</td></tr>
+        <tr><td>STORAGE</td><td>SQLite</td></tr>
+        <tr><td>VISION</td><td>No GPU, No OpenCV</td></tr>
+        <tr><td>DEPLOY</td><td>Docker / systemd</td></tr>
+      </table>
+    </div>
+  </div>
+  <footer>
+    <p><a href="https://github.com/jo-m/trainbot">trainbot</a> — community maintained</p>
+  </footer>
+</body>
+</html>

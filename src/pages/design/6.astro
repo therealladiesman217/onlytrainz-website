@@ -1,0 +1,249 @@
+---
+// Design 6: Neon / Cyberpunk
+const title = "onlytrai.nz";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0f;
+      color: #c0c0d0;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .scanline {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent, transparent 2px,
+        rgba(0,255,255,0.015) 2px, rgba(0,255,255,0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page { position: relative; z-index: 1; }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,255,255,0.1);
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0,255,255,0.5);
+    }
+    .logo span { color: #ff00ff; text-shadow: 0 0 10px rgba(255,0,255,0.5); }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #00ffff; }
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .hero .glitch {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 10vw, 7rem);
+      color: #fff;
+      line-height: 1;
+      position: relative;
+      display: inline-block;
+    }
+    .hero .glitch::before,
+    .hero .glitch::after {
+      content: 'onlytrai.nz';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+    .hero .glitch::before {
+      color: #ff00ff;
+      z-index: -1;
+      animation: glitch1 3s infinite linear alternate-reverse;
+    }
+    .hero .glitch::after {
+      color: #00ffff;
+      z-index: -2;
+      animation: glitch2 2s infinite linear alternate-reverse;
+    }
+    @keyframes glitch1 {
+      0% { transform: translate(0); }
+      20% { transform: translate(-3px, 2px); }
+      40% { transform: translate(3px, -1px); }
+      60% { transform: translate(-1px, 3px); }
+      80% { transform: translate(2px, -2px); }
+      100% { transform: translate(0); }
+    }
+    @keyframes glitch2 {
+      0% { transform: translate(0); }
+      25% { transform: translate(4px, -2px); }
+      50% { transform: translate(-2px, 4px); }
+      75% { transform: translate(3px, 1px); }
+      100% { transform: translate(0); }
+    }
+    .hero .sub {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4em;
+      color: #00ffff;
+      margin-top: 1.5rem;
+      text-shadow: 0 0 20px rgba(0,255,255,0.3);
+    }
+    .hero p {
+      color: #888;
+      max-width: 500px;
+      margin: 1.5rem auto 0;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .neon-btn {
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      border: 1px solid #00ffff;
+      color: #00ffff;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8rem;
+      margin-top: 2rem;
+      transition: all .2s;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+    }
+    .neon-btn:hover {
+      background: #00ffff;
+      color: #0a0a0f;
+      box-shadow: 0 0 30px rgba(0,255,255,0.3);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      background: rgba(0,255,255,0.05);
+      border: 1px solid rgba(0,255,255,0.1);
+    }
+    .card {
+      background: #0a0a0f;
+      padding: 2rem;
+    }
+    .card .tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      color: #ff00ff;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+    .card h3 { font-size: 0.95rem; color: #eee; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.8rem; color: #777; line-height: 1.5; }
+    .status-bar {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 1rem 2rem;
+      border: 1px solid rgba(0,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #555;
+    }
+    .status-bar .online { color: #00ff88; }
+    .status-bar a { color: #00ffff; text-decoration: none; }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: #444;
+    }
+    footer a { color: #666; text-decoration: none; }
+    footer a:hover { color: #00ffff; }
+  </style>
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="bg-grid"></div>
+  <div class="page">
+    <nav>
+      <div class="logo">&gt;_ onlytrai<span>.nz</span></div>
+      <div class="nav-links">
+        <a href="#">// features</a>
+        <a href="https://github.com/jo-m/trainbot">// source</a>
+      </div>
+    </nav>
+    <section class="hero">
+      <div class="glitch">onlytrai.nz</div>
+      <div class="sub">train detection system // v1.0</div>
+      <p>Open-source railway monitoring. Computer vision on the edge. Deploy on a Raspberry Pi and track every train that passes.</p>
+      <a href="https://github.com/jo-m/trainbot" class="neon-btn">[ deploy ]</a>
+    </section>
+    <div class="status-bar">
+      <span>status: <span class="online">online</span></span>
+      <span><a href="https://github.com/jo-m/trainbot">github.com/jo-m/trainbot</a></span>
+      <span>protocol: open source</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="tag">SYS::01</div>
+        <h3>Edge Detection</h3>
+        <p>Lightweight CV pipeline. No GPU. No OpenCV. Pure Go on CPU.</p>
+      </div>
+      <div class="card">
+        <div class="tag">SYS::02</div>
+        <h3>Image Stitching</h3>
+        <p>Real-time frame alignment and blending into panoramic train images.</p>
+      </div>
+      <div class="card">
+        <div class="tag">SYS::03</div>
+        <h3>Web Interface</h3>
+        <p>Vue.js SPA — browse, filter, and replay every detected train.</p>
+      </div>
+      <div class="card">
+        <div class="tag">SYS::04</div>
+        <h3>Graffiti Filter</h3>
+        <p><em>Coming soon</em> — ML classification for tagged rolling stock.</p>
+      </div>
+    </div>
+    <footer>
+      <p>trainbot // <a href="https://github.com/jo-m/trainbot">source</a> // community maintained</p>
+    </footer>
+  </div>
+</body>
+</html>
